@@ -1,9 +1,8 @@
 import '../../imports/core_imports.dart';
 import '../../imports/packages_imports.dart';
 
-
 /// A premium, highly customizable wrapper around [CachedNetworkImage].
-/// 
+///
 /// This widget provides smooth transitions, specialized error handling,
 /// and integrates with the project's design system.
 class AppCachedImage extends StatelessWidget {
@@ -107,7 +106,7 @@ class AppCachedImage extends StatelessWidget {
             color: context.theme.colorScheme.surfaceContainerHighest,
             borderRadius: borderRadius,
           ),
-          ),
+        ),
       );
     }
     return _buildLoadingIndicator(context);
@@ -131,11 +130,10 @@ class AppCachedImage extends StatelessWidget {
       height: height,
       color: context.theme.colorScheme.errorContainer.withValues(alpha: 0.9),
       child: Center(
-        child:           Icon(
+        child: Icon(
           Icons.broken_image_outlined,
           color: context.theme.colorScheme.error,
-          )
-        ,
+        ),
       ),
     );
   }

@@ -7,7 +7,7 @@ import 'color_schemes.dart';
 Color _colorFromHex(String hex) {
   final cleaned = hex.replaceFirst('#', '');
   return Color(int.parse('ff$cleaned', radix: 16));
-  }
+}
 
 /// Custom theme extension for spacing and other design tokens
 class AppDesignTokens extends ThemeExtension<AppDesignTokens> {
@@ -86,7 +86,7 @@ class AppDesignTokens extends ThemeExtension<AppDesignTokens> {
     b ??= 0.0;
     return a + (b - a) * t;
   }
-  }
+}
 
 ThemeData _buildTheme(
     ColorScheme colorScheme, AppColorsExtension customColors) {
@@ -125,7 +125,7 @@ ThemeData _buildTheme(
       titleTextStyle: textTheme.titleMedium?.copyWith(
         fontWeight: FontWeight.w600,
         color: colorScheme.onSurface,
-    ),
+      ),
     ),
 
     // Button Themes
@@ -142,7 +142,7 @@ ThemeData _buildTheme(
           if (states.contains(WidgetState.hovered)) return 2;
           return 0;
         }),
-    ),
+      ),
     ),
 
     filledButtonTheme: FilledButtonThemeData(
@@ -150,7 +150,7 @@ ThemeData _buildTheme(
         minimumSize: const Size(88, 48),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    ),
+      ),
     ),
 
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -159,14 +159,14 @@ ThemeData _buildTheme(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         side: BorderSide(color: colorScheme.outline, width: 1.5),
-    ),
+      ),
     ),
 
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         minimumSize: const Size(88, 40),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-    ),
+      ),
     ),
 
     // Card Theme
@@ -177,7 +177,7 @@ ThemeData _buildTheme(
       shape: RoundedRectangleBorder(
         side: BorderSide(color: colorScheme.outlineVariant, width: 1),
         borderRadius: BorderRadius.circular(16),
-    ),
+      ),
       color: colorScheme.surfaceContainerLow,
     ),
 
@@ -187,21 +187,20 @@ ThemeData _buildTheme(
       fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-
         borderSide: BorderSide(color: colorScheme.outline),
-    ),
+      ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: colorScheme.outline),
-    ),
+      ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: colorScheme.primary, width: 2),
-    ),
+      ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: colorScheme.error),
-    ),
+      ),
       floatingLabelStyle: TextStyle(color: colorScheme.primary),
       labelStyle: textTheme.labelMedium?.copyWith(
           color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
@@ -321,8 +320,8 @@ ThemeData _buildTheme(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(28),
-    ),
-    ),
+        ),
+      ),
     ),
 
     // Search Bar Theme
@@ -350,7 +349,7 @@ ThemeData _buildTheme(
         selectedBackgroundColor: colorScheme.secondaryContainer,
         selectedForegroundColor: colorScheme.onSecondaryContainer,
         side: BorderSide(color: colorScheme.outline),
-    ),
+      ),
     ),
 
     // Tooltip Theme
@@ -358,12 +357,12 @@ ThemeData _buildTheme(
       decoration: BoxDecoration(
         color: colorScheme.inverseSurface.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(8),
-    ),
+      ),
       textStyle:
           textTheme.labelSmall?.copyWith(color: colorScheme.onInverseSurface),
     ),
   );
-  }
+}
 
 ThemeData buildLightTheme({required String primaryColorHex}) {
   final seed =
@@ -373,7 +372,7 @@ ThemeData buildLightTheme({required String primaryColorHex}) {
     brightness: Brightness.light,
   );
   return _buildTheme(colorScheme, AppPalettes.light);
-  }
+}
 
 ThemeData buildDarkTheme({required String primaryColorHex}) {
   final seed =
@@ -383,7 +382,7 @@ ThemeData buildDarkTheme({required String primaryColorHex}) {
     brightness: Brightness.dark,
   );
   return _buildTheme(colorScheme, AppPalettes.dark);
-  }
+}
 
 CupertinoThemeData buildCupertinoTheme({required String primaryColorHex}) {
   final seed =
@@ -399,45 +398,37 @@ CupertinoThemeData buildCupertinoTheme({required String primaryColorHex}) {
     textTheme: CupertinoTextThemeData(
       primaryColor: seed,
       textStyle: const TextStyle(
-        
         fontSize: 17,
         letterSpacing: -0.41,
-    ),
+      ),
       actionTextStyle: TextStyle(
-        
         color: seed,
         fontSize: 17,
         fontWeight: FontWeight.w400,
-    ),
+      ),
       navTitleTextStyle: const TextStyle(
-        
         fontWeight: FontWeight.w600,
         fontSize: 17,
         letterSpacing: -0.41,
-    ),
+      ),
       navLargeTitleTextStyle: const TextStyle(
-        
         fontWeight: FontWeight.bold,
         fontSize: 34,
         letterSpacing: 0.41,
-    ),
+      ),
       tabLabelTextStyle: const TextStyle(
-        
         fontSize: 10,
         fontWeight: FontWeight.w500,
         letterSpacing: -0.24,
-    ),
+      ),
       pickerTextStyle: const TextStyle(
-        
         fontSize: 21,
         letterSpacing: -0.41,
-    ),
+      ),
       dateTimePickerTextStyle: const TextStyle(
-        
         fontSize: 21,
         letterSpacing: -0.41,
-    ),
+      ),
     ),
   );
-  }
-
+}

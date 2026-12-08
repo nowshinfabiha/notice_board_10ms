@@ -17,7 +17,7 @@ extension IterableExtension<T> on Iterable<T> {
     for (final item in this) {
       final key = keySelector(item);
       groups.putIfAbsent(key, () => []).add(item);
-      }
+    }
     return groups;
   }
 
@@ -28,7 +28,7 @@ extension IterableExtension<T> on Iterable<T> {
     for (var i = 0; i < list.length; i += size) {
       chunks.add(
           list.sublist(i, i + size > list.length ? list.length : i + size));
-      }
+    }
     return chunks;
   }
 
@@ -38,7 +38,7 @@ extension IterableExtension<T> on Iterable<T> {
     final seen = <Object>{};
     return where((item) => seen.add(keySelector(item))).toList();
   }
-  }
+}
 
 extension ListWidgetExtension on List<Widget> {
   // UI Helpers
@@ -50,7 +50,7 @@ extension ListWidgetExtension on List<Widget> {
       if (i < length - 1) {
         result.add(separator);
       }
-      }
+    }
     return result;
   }
-  }
+}

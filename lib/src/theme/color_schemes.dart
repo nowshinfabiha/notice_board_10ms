@@ -10,6 +10,10 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     required this.onWarning,
     required this.info,
     required this.onInfo,
+    required this.unreadSurface,
+    required this.onUnreadSurface,
+    required this.unreadBadge,
+    required this.alertError,
     this.successContainer,
     this.onSuccessContainer,
     this.warningContainer,
@@ -24,6 +28,13 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   final Color onWarning;
   final Color info;
   final Color onInfo;
+
+  // Notice 101 palette colors
+  final Color unreadSurface;
+  final Color onUnreadSurface;
+  final Color unreadBadge;
+  final Color alertError;
+
   final Color? successContainer;
   final Color? onSuccessContainer;
   final Color? warningContainer;
@@ -39,6 +50,10 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     Color? onWarning,
     Color? info,
     Color? onInfo,
+    Color? unreadSurface,
+    Color? onUnreadSurface,
+    Color? unreadBadge,
+    Color? alertError,
     Color? successContainer,
     Color? onSuccessContainer,
     Color? warningContainer,
@@ -53,6 +68,10 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       onWarning: onWarning ?? this.onWarning,
       info: info ?? this.info,
       onInfo: onInfo ?? this.onInfo,
+      unreadSurface: unreadSurface ?? this.unreadSurface,
+      onUnreadSurface: onUnreadSurface ?? this.onUnreadSurface,
+      unreadBadge: unreadBadge ?? this.unreadBadge,
+      alertError: alertError ?? this.alertError,
       successContainer: successContainer ?? this.successContainer,
       onSuccessContainer: onSuccessContainer ?? this.onSuccessContainer,
       warningContainer: warningContainer ?? this.warningContainer,
@@ -77,6 +96,10 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       onWarning: Color.lerp(onWarning, other.onWarning, t)!,
       info: Color.lerp(info, other.info, t)!,
       onInfo: Color.lerp(onInfo, other.onInfo, t)!,
+      unreadSurface: Color.lerp(unreadSurface, other.unreadSurface, t)!,
+      onUnreadSurface: Color.lerp(onUnreadSurface, other.onUnreadSurface, t)!,
+      unreadBadge: Color.lerp(unreadBadge, other.unreadBadge, t)!,
+      alertError: Color.lerp(alertError, other.alertError, t)!,
       successContainer: Color.lerp(successContainer, other.successContainer, t),
       onSuccessContainer:
           Color.lerp(onSuccessContainer, other.onSuccessContainer, t),
@@ -87,7 +110,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       onInfoContainer: Color.lerp(onInfoContainer, other.onInfoContainer, t),
     );
   }
-  }
+}
 
 /// Helper class to define the actual color palettes
 class AppPalettes {
@@ -102,10 +125,14 @@ class AppPalettes {
     onWarning: Colors.white,
     warningContainer: Color(0xFFFFCC80),
     onWarningContainer: Color(0xFFE65100),
-    info: Color(0xFF0288D1),
+    info: Color(0xFF0891B2),
     onInfo: Colors.white,
-    infoContainer: Color(0xFF81D4FA),
-    onInfoContainer: Color(0xFF01579B),
+    infoContainer: Color(0xFFE6F6FA),
+    onInfoContainer: Color(0xFF0F2530),
+    unreadSurface: Color(0xFFE6F6FA),
+    onUnreadSurface: Color(0xFF0F2530),
+    unreadBadge: Color(0xFF0891B2),
+    alertError: Color(0xFFE5484D),
   );
 
   static const dark = AppColorsExtension(
@@ -117,12 +144,13 @@ class AppPalettes {
     onWarning: Color(0xFF5D4037),
     warningContainer: Color(0xFFE65100),
     onWarningContainer: Color(0xFFFFCC80),
-    info: Color(0xFF4FC3F7),
-    onInfo: Color(0xFF01579B),
-    infoContainer: Color(0xFF0277BD),
-    onInfoContainer: Color(0xFFE1F5FE),
+    info: Color(0xFF22D3EE),
+    onInfo: Color(0xFF0F2530),
+    infoContainer: Color(0xFF164E63),
+    onInfoContainer: Color(0xFFE6F6FA),
+    unreadSurface: Color(0xFF132D3A),
+    onUnreadSurface: Color(0xFFE6F6FA),
+    unreadBadge: Color(0xFF22D3EE),
+    alertError: Color(0xFFF87171),
   );
-  }
-
-/// Access semantic colors via `context.appColors` from `context_extension.dart`.
-/// Example: `context.appColors.success`
+}

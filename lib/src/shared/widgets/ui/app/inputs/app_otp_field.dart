@@ -113,7 +113,8 @@ class _AppOtpFieldState extends State<AppOtpField> {
                       color: cs.surfaceContainerHighest,
                       borderRadius: AppBorders.input,
                       border: Border.all(
-                        color: _nodes[i].hasFocus ? cs.primary : cs.outlineVariant,
+                        color:
+                            _nodes[i].hasFocus ? cs.primary : cs.outlineVariant,
                         width: _nodes[i].hasFocus ? 1.5 : 1,
                       ),
                     ),

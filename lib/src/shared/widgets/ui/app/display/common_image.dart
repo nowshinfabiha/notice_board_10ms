@@ -1,6 +1,5 @@
 import '../../../../../imports/imports.dart';
 
-
 /// A multi-purpose image widget that handles network images, SVGs, and local assets.
 ///
 /// Automatically uses [CachedNetworkImage] if enabled for web images.
@@ -81,11 +80,10 @@ class CommonImage extends StatelessWidget {
       width: width,
       height: height,
       color: Colors.grey[200],
-      child:           const Icon(
+      child: const Icon(
         Icons.error_outline,
         color: Colors.grey,
-          )
-        ,
+      ),
     );
   }
 }

@@ -5,7 +5,7 @@ class OnboardingPage extends StatefulWidget {
 
   @override
   State<OnboardingPage> createState() => _OnboardingPageState();
-  }
+}
 
 class _OnboardingPageState extends State<OnboardingPage> {
   late final PageController _pageController;
@@ -20,20 +20,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
     _onboardingData = [
       {
         'title': 'onboarding.onboarding_title_1'.tr(),
-        'subtitle':
-            'onboarding.onboarding_subtitle_1'.tr(),
+        'subtitle': 'onboarding.onboarding_subtitle_1'.tr(),
         'pageWidget': const FlutterLogo(size: 200),
       },
       {
         'title': 'onboarding.onboarding_title_2'.tr(),
-        'subtitle':
-            'onboarding.onboarding_subtitle_2'.tr(),
+        'subtitle': 'onboarding.onboarding_subtitle_2'.tr(),
         'pageWidget': const FlutterLogo(size: 200),
       },
       {
         'title': 'onboarding.onboarding_title_3'.tr(),
-        'subtitle':
-            'onboarding.onboarding_subtitle_3'.tr(),
+        'subtitle': 'onboarding.onboarding_subtitle_3'.tr(),
         'pageWidget': const FlutterLogo(size: 200),
       },
     ];
@@ -67,7 +64,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       onGetStarted: _onGetStarted,
     );
   }
-  }
+}
 
 class _OnboardingView extends StatelessWidget {
   const _OnboardingView({
@@ -111,7 +108,7 @@ class _OnboardingView extends StatelessWidget {
                   fontSize: 22,
                 ),
               ),
-              ),
+            ),
 
             // PageView
             Expanded(
@@ -128,18 +125,18 @@ class _OnboardingView extends StatelessWidget {
                           child: Padding(
                             padding: EdgeInsets.symmetric(
                               horizontal: AppSpacing.lg,
-                              ),
+                            ),
                             child:
                                 onboardingData[index]['pageWidget'] as Widget,
                           ),
-                          ),
+                        ),
                       ),
 
                       // Text Section
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: AppSpacing.xl,
-                          ),
+                        ),
                         child: Column(
                           children: [
                             Text(
@@ -151,7 +148,7 @@ class _OnboardingView extends StatelessWidget {
                                 height: 1.2,
                                 fontSize: 24,
                               ),
-                              ),
+                            ),
                             SizedBox(height: AppSpacing.md),
                             Text(
                               onboardingData[index]['subtitle'] as String,
@@ -161,26 +158,25 @@ class _OnboardingView extends StatelessWidget {
                                 height: 1.5,
                                 fontSize: 14,
                               ),
-                              ),
+                            ),
                           ],
-                          ),
+                        ),
                       ),
                       const SizedBox(height: 40),
                     ],
                   );
                 },
               ),
-              ),
+            ),
 
             // Bottom Section: Dots and Button
             Padding(
               padding: EdgeInsets.all(AppSpacing.xl),
               child: Column(
                 children: [
-                   const SizedBox(height: 32),
+                  const SizedBox(height: 32),
                   // Get Started Button
-                  AppButton
-(
+                  AppButton(
                     label: 'shared.get_started'.tr(),
                     onPressed: onGetStarted,
                     variant: ButtonVariant.primary,
@@ -189,10 +185,10 @@ class _OnboardingView extends StatelessWidget {
                   const SizedBox(height: 16),
                 ],
               ),
-              ),
+            ),
           ],
         ),
-        ),
+      ),
     );
   }
-  }
+}

@@ -45,10 +45,13 @@ class AppRating extends StatelessWidget {
         : context.isCupertinoUi;
     final cs = context.colors;
     final starSize = size ?? 28;
-    final filledIcon = useCupertino ? CupertinoIcons.star_fill : Icons.star_rounded;
-    final emptyIcon = useCupertino ? CupertinoIcons.star : Icons.star_outline_rounded;
-    final halfIcon =
-        useCupertino ? CupertinoIcons.star_lefthalf_fill : Icons.star_half_rounded;
+    final filledIcon =
+        useCupertino ? CupertinoIcons.star_fill : Icons.star_rounded;
+    final emptyIcon =
+        useCupertino ? CupertinoIcons.star : Icons.star_outline_rounded;
+    final halfIcon = useCupertino
+        ? CupertinoIcons.star_lefthalf_fill
+        : Icons.star_half_rounded;
 
     return Row(
       mainAxisSize: MainAxisSize.min,

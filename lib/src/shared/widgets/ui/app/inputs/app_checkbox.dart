@@ -81,7 +81,9 @@ class AppCheckbox extends StatelessWidget {
             child: Text(
               label!,
               style: tt.bodyMedium?.copyWith(
-                color: enabled ? cs.onSurface : cs.onSurface.withValues(alpha: 0.5),
+                color: enabled
+                    ? cs.onSurface
+                    : cs.onSurface.withValues(alpha: 0.5),
               ),
             ),
           ),

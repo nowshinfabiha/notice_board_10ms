@@ -56,7 +56,10 @@ class AppIconButton extends StatelessWidget {
 
     final (bg, fg) = switch (variant) {
       ButtonVariant.primary => (color ?? cs.primary, cs.onPrimary),
-      ButtonVariant.secondary => (cs.secondaryContainer, cs.onSecondaryContainer),
+      ButtonVariant.secondary => (
+          cs.secondaryContainer,
+          cs.onSecondaryContainer
+        ),
       ButtonVariant.outline => (Colors.transparent, color ?? cs.primary),
       ButtonVariant.ghost => (Colors.transparent, color ?? cs.onSurface),
       ButtonVariant.danger => (cs.error, cs.onError),
@@ -72,7 +75,8 @@ class AppIconButton extends StatelessWidget {
               color: fg,
             ),
           )
-        : Icon(icon, size: iconSize, color: isDisabled ? fg.withValues(alpha: 0.5) : fg);
+        : Icon(icon,
+            size: iconSize, color: isDisabled ? fg.withValues(alpha: 0.5) : fg);
 
     final button = useCupertino
         ? CupertinoButton(
@@ -103,7 +107,8 @@ class AppIconButton extends StatelessWidget {
               disabledForegroundColor: fg.withValues(alpha: 0.5),
               minimumSize: Size(dimension, dimension),
               shape: variant == ButtonVariant.outline
-                  ? CircleBorder(side: BorderSide(color: cs.outline, width: 1.5))
+                  ? CircleBorder(
+                      side: BorderSide(color: cs.outline, width: 1.5))
                   : const CircleBorder(),
             ),
             icon: child,

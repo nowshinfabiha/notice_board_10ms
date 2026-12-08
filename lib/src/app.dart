@@ -13,13 +13,12 @@ class App extends StatelessWidget {
     return current;
   }
 
-
   Widget _buildMaterialApp(BuildContext context) {
     return MaterialApp.router(
-      title: 'flutter_codebase',
+      title: 'Notice 101',
       debugShowCheckedModeBanner: false,
-      theme: buildLightTheme(primaryColorHex: '#6750A4'),
-      darkTheme: buildDarkTheme(primaryColorHex: '#6750A4'),
+      theme: buildLightTheme(primaryColorHex: '#0891B2'),
+      darkTheme: buildDarkTheme(primaryColorHex: '#0891B2'),
       themeMode: ThemeMode.system,
       routerConfig: appRouter,
       localizationsDelegates: context.localizationDelegates,
@@ -28,7 +27,6 @@ class App extends StatelessWidget {
       builder: (context, child) {
         Widget current = child!;
         current = SkeletonWrapper(child: current);
-        current = SessionListenerWrapper(child: current);
         return current;
       },
     );

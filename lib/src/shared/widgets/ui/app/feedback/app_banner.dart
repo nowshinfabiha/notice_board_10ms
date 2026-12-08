@@ -36,7 +36,8 @@ class AppBanner extends StatelessWidget {
         : context.isCupertinoUi;
     final colors = context.colors;
     final appColors = context.appColors;
-    final bg = backgroundColor ?? appColors.infoContainer ?? colors.secondaryContainer;
+    final bg =
+        backgroundColor ?? appColors.infoContainer ?? colors.secondaryContainer;
     final fg = backgroundColor != null
         ? colors.onSecondaryContainer
         : (appColors.onInfoContainer ?? colors.onSecondaryContainer);
@@ -49,9 +50,7 @@ class AppBanner extends StatelessWidget {
       ),
       leading: leading ??
           Icon(
-            useCupertino
-                ? CupertinoIcons.info_circle_fill
-                : Icons.info_outline,
+            useCupertino ? CupertinoIcons.info_circle_fill : Icons.info_outline,
             color: fg,
             size: 22,
           ),

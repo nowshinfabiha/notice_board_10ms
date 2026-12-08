@@ -67,8 +67,7 @@ class AppNavigationDrawer extends StatelessWidget {
                 CupertinoListTile(
                   leading: Icon(
                     selectedIndex == i
-                        ? (destinations[i].selectedIcon ??
-                            destinations[i].icon)
+                        ? (destinations[i].selectedIcon ?? destinations[i].icon)
                         : destinations[i].icon,
                     color: selectedIndex == i
                         ? colors.primary

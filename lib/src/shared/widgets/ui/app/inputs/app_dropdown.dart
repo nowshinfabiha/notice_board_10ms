@@ -81,7 +81,8 @@ class AppDropdown<T> extends StatelessWidget {
                   children: [
                     CupertinoButton(
                       onPressed: () => Navigator.of(ctx).pop(),
-                      child: Text('Cancel', style: TextStyle(color: cs.onSurfaceVariant)),
+                      child: Text('Cancel',
+                          style: TextStyle(color: cs.onSurfaceVariant)),
                     ),
                     CupertinoButton(
                       onPressed: () {
@@ -163,7 +164,8 @@ class AppDropdown<T> extends StatelessWidget {
                     child: Text(
                       _labelFor(value),
                       style: tt.bodyLarge?.copyWith(
-                        color: value == null ? cs.onSurfaceVariant : cs.onSurface,
+                        color:
+                            value == null ? cs.onSurfaceVariant : cs.onSurface,
                       ),
                     ),
                   ),

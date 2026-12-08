@@ -55,12 +55,11 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
         onTap: handleBack,
         child: ColoredBox(
           color: Colors.transparent,
-          child:               Icon(
+          child: Icon(
             Icons.arrow_back,
             color: theme.appBarTheme.iconTheme?.color ??
                 theme.colorScheme.onSurface,
-              )
-            ,
+          ),
         ),
       ),
       iconTheme: theme.appBarTheme.iconTheme,

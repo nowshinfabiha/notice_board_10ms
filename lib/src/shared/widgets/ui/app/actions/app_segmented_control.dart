@@ -48,7 +48,8 @@ class AppSegmentedControl<T extends Object> extends StatelessWidget {
         : context.isCupertinoUi;
     final cs = context.colors;
 
-    assert(segments.isNotEmpty, 'AppSegmentedControl requires at least one segment');
+    assert(segments.isNotEmpty,
+        'AppSegmentedControl requires at least one segment');
 
     if (useCupertino) {
       final children = <T, Widget>{

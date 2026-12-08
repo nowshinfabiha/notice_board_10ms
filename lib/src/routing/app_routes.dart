@@ -11,6 +11,7 @@ abstract final class AppRoutes {
   static const String login = '/login';
   static const String signup = '/signup';
   static const String forgotPassword = '/forgot-password';
+
   /// Debug-only component gallery.
   static const String uiShowcase = '/debug/ui-showcase';
 }

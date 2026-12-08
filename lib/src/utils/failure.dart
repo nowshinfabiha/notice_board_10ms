@@ -15,7 +15,8 @@ sealed class Failure extends Equatable {
 
     final message = AppErrorHandler.format(error);
     return switch (error) {
-      final Exception e when e.toString().contains('SocketException') ||
+      final Exception e
+          when e.toString().contains('SocketException') ||
               e.toString().contains('Network') =>
         NetworkFailure(message, error: error),
       _ => UnknownFailure(message, error: error),

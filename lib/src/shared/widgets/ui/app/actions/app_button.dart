@@ -77,7 +77,11 @@ class AppButton extends StatelessWidget {
     };
 
     final (bg, fg, border) = switch (variant) {
-      ButtonVariant.primary => (color ?? cs.primary, textColor ?? cs.onPrimary, null),
+      ButtonVariant.primary => (
+          color ?? cs.primary,
+          textColor ?? cs.onPrimary,
+          null
+        ),
       ButtonVariant.secondary => (
           cs.secondaryContainer,
           textColor ?? cs.onSecondaryContainer,
@@ -88,7 +92,11 @@ class AppButton extends StatelessWidget {
           textColor ?? cs.primary,
           BorderSide(color: cs.outline, width: 1.5),
         ),
-      ButtonVariant.ghost => (Colors.transparent, textColor ?? cs.primary, null),
+      ButtonVariant.ghost => (
+          Colors.transparent,
+          textColor ?? cs.primary,
+          null
+        ),
       ButtonVariant.danger => (cs.error, textColor ?? cs.onError, null),
       ButtonVariant.success => (
           appColors.success,
@@ -139,7 +147,8 @@ class AppButton extends StatelessWidget {
       child: useCupertino
           ? CupertinoButton(
               padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-              color: variant == ButtonVariant.outline || variant == ButtonVariant.ghost
+              color: variant == ButtonVariant.outline ||
+                      variant == ButtonVariant.ghost
                   ? null
                   : bg,
               borderRadius: AppBorders.button,

@@ -17,7 +17,6 @@ class DioService {
       operation: 'dio.get',
       category: LogCategory.network,
       context: {'path': path},
-      requiresNetwork: true,
     );
   }
 
@@ -35,7 +34,6 @@ class DioService {
       operation: 'dio.post',
       category: LogCategory.network,
       context: {'path': path},
-      requiresNetwork: true,
     );
   }
 
@@ -50,7 +48,6 @@ class DioService {
       operation: 'dio.put',
       category: LogCategory.network,
       context: {'path': path},
-      requiresNetwork: true,
     );
   }
 
@@ -68,7 +65,6 @@ class DioService {
       operation: 'dio.patch',
       category: LogCategory.network,
       context: {'path': path},
-      requiresNetwork: true,
     );
   }
 
@@ -86,7 +82,6 @@ class DioService {
       operation: 'dio.delete',
       category: LogCategory.network,
       context: {'path': path},
-      requiresNetwork: true,
     );
   }
 }

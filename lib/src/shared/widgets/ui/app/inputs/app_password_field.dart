@@ -67,7 +67,9 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
         : IconButton(
             onPressed: () => setState(() => _obscure = !_obscure),
             icon: Icon(
-              _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+              _obscure
+                  ? Icons.visibility_outlined
+                  : Icons.visibility_off_outlined,
               color: cs.onSurfaceVariant,
             ),
           );

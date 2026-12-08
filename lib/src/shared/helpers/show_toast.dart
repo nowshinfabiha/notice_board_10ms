@@ -67,7 +67,7 @@ void showToast(
           color: foregroundColor,
         ),
       ),
-      ),
+    ),
   ).show(context);
 }
 

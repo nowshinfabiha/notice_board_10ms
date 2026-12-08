@@ -84,9 +84,9 @@ extension StringExtension on String {
     }
     return null;
   }
-  }
+}
 
 extension StringOptionalExtension on String? {
   bool get isNullOrEmpty => this == null || this!.trim().isEmpty;
   bool get isNotNullOrEmpty => !isNullOrEmpty;
-  }
+}

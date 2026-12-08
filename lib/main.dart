@@ -1,9 +1,8 @@
 import 'dart:async';
 import 'dart:ui' as ui;
-import 'src/imports/core_imports.dart';
-import 'src/imports/packages_imports.dart';
-import 'src/app.dart';
 
+import 'src/app.dart';
+import 'src/imports/core_imports.dart';
 
 Future<void> main() async {
   await runZonedGuarded(_bootstrap, (error, stackTrace) {
@@ -44,19 +43,21 @@ Future<void> _bootstrap() async {
   AppLogger.info('Application bootstrap started', category: LogCategory.app);
 
   await EasyLocalization.ensureInitialized();
-  await dotenv.load(fileName: '.env', isOptional: true);
-
   await AppConfig.init();
+
   AppLogger.success(
     'Application configuration initialized',
     category: LogCategory.backend,
   );
 
+  // Remove splash screen since auth session listener is removed
+  FlutterNativeSplash.remove();
+
   runApp(
     const LocalizationWrapper(
       child: StateWrapper(
         child: App(),
-    ),
+      ),
     ),
   );
 

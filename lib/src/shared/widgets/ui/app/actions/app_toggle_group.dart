@@ -83,7 +83,8 @@ class _ToggleChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = selected ? colorScheme.primary : colorScheme.surfaceContainerHighest;
+    final bg =
+        selected ? colorScheme.primary : colorScheme.surfaceContainerHighest;
     final fg = selected ? colorScheme.onPrimary : colorScheme.onSurface;
 
     final child = AnimatedContainer(
@@ -96,9 +97,7 @@ class _ToggleChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: AppBorders.full,
-        border: selected
-            ? null
-            : Border.all(color: colorScheme.outlineVariant),
+        border: selected ? null : Border.all(color: colorScheme.outlineVariant),
       ),
       child: Text(
         label,

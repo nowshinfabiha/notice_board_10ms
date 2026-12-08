@@ -62,7 +62,9 @@ class AppSlider extends StatelessWidget {
             min: min,
             max: max,
             divisions: divisions,
-            label: showValue ? value.toStringAsFixed(divisions == null ? 1 : 0) : null,
+            label: showValue
+                ? value.toStringAsFixed(divisions == null ? 1 : 0)
+                : null,
             onChanged: enabled ? onChanged : null,
             onChangeEnd: onChangeEnd,
             activeColor: cs.primary,

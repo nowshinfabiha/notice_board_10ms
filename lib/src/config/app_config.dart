@@ -1,26 +1,19 @@
-import '../middleware/dio_logging_interceptor.dart';
 import 'package:dio/dio.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import '../features/notices/data/datasources/mock_notice_adapter.dart';
+import '../middleware/dio_logging_interceptor.dart';
 
 class AppConfig {
   AppConfig._();
   static late final Dio dio;
-  static FirebaseAuth get firebaseAuth => FirebaseAuth.instance;
-  static FirebaseFirestore get firestore => FirebaseFirestore.instance;
-  static FirebaseStorage get storage => FirebaseStorage.instance;
+  static late final MockNoticeAdapter mockNoticeAdapter;
 
-  static String get baseUrl => _getBaseUrl();
+  static String get baseUrl => 'https://notice101.local';
 
   static Future<void> init() async {
-    await Firebase.initializeApp();
     dio = Dio(
       BaseOptions(
-        baseUrl: _getBaseUrl(),
+        baseUrl: baseUrl,
         connectTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 30),
         headers: {
@@ -30,11 +23,9 @@ class AppConfig {
       ),
     );
 
+    mockNoticeAdapter = MockNoticeAdapter(delay: const Duration(seconds: 5));
+    dio.httpClientAdapter = mockNoticeAdapter;
+
     dio.interceptors.add(DioLoggingInterceptor());
-
-  }
-
-  static String _getBaseUrl() {
-    return dotenv.get('API_BASE_URL', fallback: 'https://api.example.com');
   }
 }

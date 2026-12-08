@@ -101,9 +101,7 @@ class _AppExpansionPanelState extends State<AppExpansionPanel>
                 ),
               ),
               child: Icon(
-                useCupertino
-                    ? CupertinoIcons.chevron_down
-                    : Icons.expand_more,
+                useCupertino ? CupertinoIcons.chevron_down : Icons.expand_more,
                 color: colors.onSurfaceVariant,
                 size: 22,
               ),
