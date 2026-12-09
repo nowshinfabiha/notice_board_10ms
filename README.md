@@ -65,6 +65,23 @@ The codebase follows strict separation of concerns under `lib/src/features/notic
 
 ---
 
+## Screenshots & 30-Second Walkthrough
+
+### Demo Recording
+* **30-Second Screen Recording:** [Watch Demo Video](https://drive.google.com/file/d/1JOQRxTu1WfFyRII_F2hKbdt6ooeyK2LS/view?usp=sharing) *(covers initial skeleton loading, in-place notice expansion, optimistic read with rollback & retry, filters, Bangla localization, dark mode, and cold-restart persistence)*
+
+### Screen States (Single Device)
+
+| 1. Loading State (Skeletons) | 2. Notices Feed (Unread & Read) | 3. Notice Opened (In-Place) | 4. Save Failed (Rollback + Retry) |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/01_loading.jpg" width="200" alt="Loading Skeletons"/> | <img src="screenshots/02_notices_list.jpg" width="200" alt="Notices List"/> | <img src="screenshots/03_notice_opened.jpg" width="200" alt="Notice Opened"/> | <img src="screenshots/04_save_failed_rollback.jpg" width="200" alt="Rollback Snackbar"/> |
+
+| 5. Unread Caught-Up State | 6. Error State (With Retry) | 7. Bangla Localization | 8. Dark Mode |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/05_caught_up_empty.jpg" width="200" alt="Caught Up State"/> | <img src="screenshots/06_error_state.jpg" width="200" alt="Error State"/> | <img src="screenshots/07_bangla_locale.jpg" width="200" alt="Bangla UI"/> | <img src="screenshots/08_dark_mode.jpg" width="200" alt="Dark Mode"/> |
+
+---
+
 ## What I Would Do With More Time
 * **Widget & Notifier Unit Tests:** Add comprehensive unit tests for `NoticeBoardNotifier` (verifying optimistic rollback race conditions and double-tap locks) and golden/widget tests for light/dark themes and Bangla typography overflow.
 * **Offline Mutation Queue:** Persist failed `markAsRead` intents in local storage and replay them automatically when connectivity returns rather than relying solely on manual snackbar retry.
