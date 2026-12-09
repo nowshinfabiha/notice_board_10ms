@@ -221,7 +221,8 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
 
     // Snapshot previous notices for rollback
     final snapshot = List<Notice>.from(current.notices);
-    final allRead = current.notices.map((n) => n.copyWith(isRead: true)).toList();
+    final allRead =
+        current.notices.map((n) => n.copyWith(isRead: true)).toList();
 
     state = AsyncData(
       current.copyWith(notices: allRead, isMarkingAll: true),

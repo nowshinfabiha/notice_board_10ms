@@ -40,7 +40,7 @@ class MockNoticeAdapter implements HttpClientAdapter {
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
   ) async {
-    await Future.delayed(delay);
+    await Future<void>.delayed(delay);
 
     // Trigger simulated failure once if debug switch is enabled
     if (failNextRequestOnce) {

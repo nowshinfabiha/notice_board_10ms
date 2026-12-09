@@ -17,5 +17,4 @@ export '../routing/global_navigator.dart';
 export '../services/services.dart';
 export '../shared/shared.dart';
 
-export '../features/home/presentation/screens/home_page.dart';
-export '../features/onboarding/presentation/screens/onboarding_page.dart';
+export '../features/notices/presentation/screens/notice_screen.dart';

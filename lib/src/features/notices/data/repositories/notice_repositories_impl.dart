@@ -63,8 +63,7 @@ class NoticeRepositoryImpl implements NoticeRepository {
 
   @override
   Future<void> markAllAsRead() async {
-    final response =
-        await _dio.post<Map<String, dynamic>>('/notices/read-all');
+    final response = await _dio.post<Map<String, dynamic>>('/notices/read-all');
     if (response.statusCode == 200) {
       final allNotices = await getNotices();
       await _localStorage.markAllAsRead(allNotices.map((e) => e.id).toList());
